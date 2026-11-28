@@ -25,7 +25,8 @@
 ## Subagents
 
 - Stay in the parent session for small tasks unless delegation is requested.
-- Launch `coder` and `reasoner` directly from the parent session (`experimental.subagent_depth: 2`); keep hierarchies shallow, never spawn recursive subagents or `general` from `coder`/`reasoner`, and tell depth-2 children they cannot delegate.
+- Launch `coder` and `reasoner` directly from the root session (depth 1 under `experimental.subagent_depth: 2`) so `coder` can spawn `code-reviewer` and `explore` at depth 2 and `reasoner` can spawn `explore` at depth 2.
+- Keep subagent delegation enabled for `coder` (never instruct `coder` to skip subagents); `coder` must always run `code-reviewer` after making changes.
 - Wait for the next report when `<background-result kind="subagent">` arrives with `state="running"` and `Background work still running:`.
 - Do not repeat `coder`'s review loop in the parent unless asked or an unresolved risk remains.
 - Pass `$OPENCODE_SESSION_ID` to every subagent so children can initiate IPC; coordinate overlapping subagents via IPC (`opencode api`), and load the `agent-ipc` skill when IPC is needed.
