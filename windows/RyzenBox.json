@@ -1,64 +1,25 @@
 {
 	"$schema" : "https://aka.ms/winget-packages.schema.2.0.json",
-	"CreationDate" : "2026-05-23T08:10:24.356-00:00",
+	"CreationDate" : "2026-12-04T08:22:03.088-00:00",
 	"Sources" :
 	[
 		{
 			"Packages" :
 			[
 				{
-					"PackageIdentifier" : "Git.Git"
-				},
-				{
-					"PackageIdentifier" : "REALiX.HWiNFO"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.OneDrive"
+					"PackageIdentifier" : "Anomaly.OpenCode.Desktop"
 				},
 				{
 					"PackageIdentifier" : "AntibodySoftware.WizTree"
 				},
 				{
-					"PackageIdentifier" : "Tailscale.Tailscale"
-				},
-				{
-					"PackageIdentifier" : "Yubico.Authenticator"
-				},
-				{
-					"PackageIdentifier" : "Google.QuickShare"
-				},
-				{
-					"PackageIdentifier" : "Oracle.JavaRuntimeEnvironment"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.OpenSSH.Preview"
-				},
-				{
-					"PackageIdentifier" : "WireGuard.WireGuard"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.PowerShell"
-				},
-				{
-					"PackageIdentifier" : "JanDeDobbeleer.OhMyPosh"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.Edge"
-				},
-				{
-					"PackageIdentifier" : "Valve.Steam"
-				},
-				{
-					"PackageIdentifier" : "qBittorrent.qBittorrent"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x86"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x64"
-				},
-				{
 					"PackageIdentifier" : "BurntSushi.ripgrep.MSVC"
+				},
+				{
+					"PackageIdentifier" : "Canonical.Ubuntu"
+				},
+				{
+					"PackageIdentifier" : "Cloudflare.Warp"
 				},
 				{
 					"PackageIdentifier" : "Discord.Discord"
@@ -70,49 +31,22 @@
 					"PackageIdentifier" : "Genymobile.scrcpy"
 				},
 				{
+					"PackageIdentifier" : "Git.Git"
+				},
+				{
 					"PackageIdentifier" : "Google.PlatformTools"
+				},
+				{
+					"PackageIdentifier" : "Google.QuickShare"
+				},
+				{
+					"PackageIdentifier" : "JanDeDobbeleer.OhMyPosh"
 				},
 				{
 					"PackageIdentifier" : "LRCLIB.LRCGET"
 				},
 				{
-					"PackageIdentifier" : "Logitech.OnboardMemoryManager"
-				},
-				{
-					"PackageIdentifier" : "Ookla.Speedtest.CLI"
-				},
-				{
-					"PackageIdentifier" : "Rclone.Rclone"
-				},
-				{
-					"PackageIdentifier" : "aria2.aria2"
-				},
-				{
-					"PackageIdentifier" : "sharkdp.bat"
-				},
-				{
-					"PackageIdentifier" : "SlackTechnologies.Slack"
-				},
-				{
-					"PackageIdentifier" : "topgrade-rs.topgrade"
-				},
-				{
-					"PackageIdentifier" : "WinSCP.WinSCP"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.PowerToys"
-				},
-				{
-					"PackageIdentifier" : "Microsoft.VisualStudioCode"
-				},
-				{
-					"PackageIdentifier" : "Starpine.Screenbox"
-				},
-				{
 					"PackageIdentifier" : "M2Team.NanaZip"
-				},
-				{
-					"PackageIdentifier" : "Canonical.Ubuntu"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.AppInstaller"
@@ -121,16 +55,43 @@
 					"PackageIdentifier" : "Microsoft.DotNet.Native.Runtime"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.UI.Xaml.2.7"
+					"PackageIdentifier" : "Microsoft.Edge"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.OneDrive"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.OpenSSH.Preview"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.PowerShell"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.PowerToys"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.UI.Xaml.2.8"
 				},
 				{
+					"PackageIdentifier" : "Microsoft.VCLibs.14"
+				},
+				{
 					"PackageIdentifier" : "Microsoft.VCLibs.Desktop.14"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.VCLibs.14"
+					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x64"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VCRedist.2015+.x86"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.VisualStudioCode"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.WSL"
+				},
+				{
+					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.1.1"
 				},
 				{
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.1.5"
@@ -145,7 +106,52 @@
 					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.1.8"
 				},
 				{
-					"PackageIdentifier" : "Microsoft.WSL"
+					"PackageIdentifier" : "Microsoft.WindowsAppRuntime.2"
+				},
+				{
+					"PackageIdentifier" : "Ookla.Speedtest.CLI"
+				},
+				{
+					"PackageIdentifier" : "Oracle.JavaRuntimeEnvironment"
+				},
+				{
+					"PackageIdentifier" : "REALiX.HWiNFO"
+				},
+				{
+					"PackageIdentifier" : "Rclone.Rclone"
+				},
+				{
+					"PackageIdentifier" : "SlackTechnologies.Slack"
+				},
+				{
+					"PackageIdentifier" : "Starpine.Screenbox"
+				},
+				{
+					"PackageIdentifier" : "Tailscale.Tailscale"
+				},
+				{
+					"PackageIdentifier" : "Valve.Steam"
+				},
+				{
+					"PackageIdentifier" : "WinSCP.WinSCP"
+				},
+				{
+					"PackageIdentifier" : "WireGuard.WireGuard"
+				},
+				{
+					"PackageIdentifier" : "Yubico.Authenticator"
+				},
+				{
+					"PackageIdentifier" : "aria2.aria2"
+				},
+				{
+					"PackageIdentifier" : "qBittorrent.qBittorrent"
+				},
+				{
+					"PackageIdentifier" : "sharkdp.bat"
+				},
+				{
+					"PackageIdentifier" : "topgrade-rs.topgrade"
 				}
 			],
 			"SourceDetails" :
@@ -160,13 +166,13 @@
 			"Packages" :
 			[
 				{
-					"PackageIdentifier" : "9P4CLT2RJ1RS"
-				},
-				{
 					"PackageIdentifier" : "9N97ZCKPD60Q"
 				},
 				{
 					"PackageIdentifier" : "9NBDXK71NK08"
+				},
+				{
+					"PackageIdentifier" : "9P4CLT2RJ1RS"
 				},
 				{
 					"PackageIdentifier" : "9PPGN2WM50QB"
@@ -181,5 +187,5 @@
 			}
 		}
 	],
-	"WinGetVersion" : "1.29.180-preview"
+	"WinGetVersion" : "1.30.310"
 }
