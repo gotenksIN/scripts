@@ -27,7 +27,7 @@ The setup script handles installation and configuration:
 
 - Installs OpenCode into `~/.opencode/bin/` with `--no-modify-path`.
 - Symlinks `AGENTS.md`, `opencode.json`, and each directory in `skills/` into `~/.config/opencode/`, and copies `cli.json` when absent.
-- Installs Bun into `~/.local/bin/`, installs `skills@latest` globally, symlinks `~/.local/bin/node`, and installs Matt Pocock's skills and `install-anti-slop` into `~/.agents/skills/`.
+- Installs Bun into `~/.local/bin/`, installs `skills@latest` globally, symlinks `~/.local/bin/node`, and installs Matt Pocock's skills into `~/.agents/skills/`.
 - Disables Topgrade's `github_cli_skills` step in `~/.config/topgrade.d/skills.toml`.
 - Sets the service port to `4096` on WSL2, starts the background service, and verifies the installation.
 
@@ -62,13 +62,6 @@ Ask OpenCode to load the setup-matt-pocock-skills skill
 ```
 
 Answer the interactive prompts to configure project-level instructions.
-
-### Anti-slop linting skill
-
-[anti-slop](https://github.com/dmmulroy/anti-slop) provides strict Oxlint rules for TypeScript and JavaScript codebases.
-Ask the agent in your prompt to install anti-slop in a repository.
-The skill copies plugins into `tools/oxlint/anti-slop/`, configures the linter, and enables rules as errors.
-Refer to the upstream [README](https://github.com/dmmulroy/anti-slop) for rule descriptions and manual customization.
 
 ## Maintenance
 

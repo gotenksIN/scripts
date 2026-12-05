@@ -96,7 +96,6 @@ setup_opencode() {
     ln -sf "$HOME/.local/bin/bun" "$HOME/.local/bin/node"
 
     skills add mattpocock/skills --skill '*' --global --agent universal --yes
-    skills add dmmulroy/anti-slop --skill install-anti-slop --global --agent universal --yes
 
     mkdir -p "$HOME/.config/topgrade.d"
     cat <<'EOF' >"$HOME/.config/topgrade.d/skills.toml"
