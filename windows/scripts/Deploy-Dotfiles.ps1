@@ -39,8 +39,11 @@ Set-FileSymbolicLink -Path $profilePath -Target (Join-Path $DotfilesRoot "Micros
 $commonDotfilesRoot = Join-Path (Split-Path -Parent (Split-Path -Parent $DotfilesRoot)) "linux\common"
 Set-FileSymbolicLink -Path (Join-Path $env:USERPROFILE ".gitconfig") -Target (Join-Path $commonDotfilesRoot ".gitconfig")
 
-$topgradePath = Join-Path $env:APPDATA "topgrade.toml"
-Set-FileSymbolicLink -Path $topgradePath -Target (Join-Path $DotfilesRoot "topgrade.toml")
+$topgradeDropInSource = Join-Path $DotfilesRoot "topgrade.d"
+$topgradeDropInDirectory = Join-Path $env:APPDATA "topgrade.d"
+foreach ($configFile in Get-ChildItem -LiteralPath $topgradeDropInSource -Filter "*.toml" -File) {
+    Set-FileSymbolicLink -Path (Join-Path $topgradeDropInDirectory $configFile.Name) -Target $configFile.FullName
+}
 
 $wingetStateDirectory = Join-Path $env:LOCALAPPDATA "Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState"
 New-Item -ItemType Directory -Path $wingetStateDirectory -Force | Out-Null

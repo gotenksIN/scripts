@@ -1,0 +1,7 @@
+[misc]
+disable = ["self_update"]
+remote_topgrades = ["newserver", "deathbox"]
+
+[windows]
+wsl_update_pre_release = true
+winget_silent_install = false
