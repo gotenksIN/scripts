@@ -10,7 +10,7 @@ Keep your API keys and credentials local; do not commit them to the repository.
 | --- | --- | --- |
 | `AGENTS.md` | Global agent instructions and workflow rules | Symlink at `~/.config/opencode/AGENTS.md` |
 | `opencode.json` | Global configuration: plugins, subagents, and web search | Symlink at `~/.config/opencode/opencode.json` |
-| `skills/` | Global on-demand skills (`agent-ipc`, `git-commit`) | Symlinks under `~/.config/opencode/skills/` |
+| `skills/` | Global on-demand skills (`agent-ipc`, `antigravity-cli`, `git-commit`) | Symlinks under `~/.config/opencode/skills/` |
 | `opencode.jsonc` | Optional template for custom provider URLs or static API keys | Optional copy at `~/.config/opencode/opencode.jsonc` |
 | `cli.json` | TUI settings: themes, keybindings, and diff displays | Copied to `~/.config/opencode/cli.json` |
 | `README.md` | Setup and maintenance guide | Not installed |
