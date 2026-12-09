@@ -27,8 +27,8 @@ The setup script handles installation and configuration:
 
 - Installs OpenCode into `~/.opencode/bin/` with `--no-modify-path`.
 - Symlinks `AGENTS.md`, `opencode.json`, and each directory in `skills/` into `~/.config/opencode/`, and copies `cli.json` when absent.
-- Installs Bun into `~/.local/bin/`, installs `skills@latest` globally, symlinks `~/.local/bin/node`, and installs Matt Pocock's skills into `~/.agents/skills/`.
-- Disables Topgrade's `github_cli_skills` step in `~/.config/topgrade.d/skills.toml`.
+- Clones `mattpocock/skills` into `~/.local/share/mattpocock-skills` and symlinks its skills into `~/.agents/skills/`.
+- Configures `~/.config/topgrade.d/skills.toml` to pull `~/.local/share/mattpocock-skills`, re-sync symlinks after updates, and disable Topgrade's `github_cli_skills` step.
 - Sets the service port to `4096` on WSL2, starts the background service, and verifies the installation.
 
 ### Manual steps after setup
@@ -47,9 +47,6 @@ OpenCode generates `service.json` automatically and stores the local service pas
 
 In the TUI, confirm that the subagents `coder`, `code-reviewer`, `reasoner`, `explore`, and `general` appear.
 Confirm that `setup-matt-pocock-skills` appears in the skills list.
-
-If you reinstall Bun, reinstall the global `skills` CLI with `bun install -g skills@latest`.
-Reinstalling Bun removes global packages, so `skills` disappears and Topgrade skips the update.
 
 ## Skills
 

@@ -69,8 +69,8 @@ copy_dotfiles() {
 
 setup_opencode() {
     local opencode_dir="$repo_dir/opencode"
+    local mattpocock_skills_dir="$HOME/.local/share/mattpocock-skills"
 
-    export BUN_INSTALL="$HOME/.local"
     export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$PATH"
 
     if ! command -v opencode >/dev/null 2>&1; then
@@ -88,19 +88,29 @@ setup_opencode() {
     done
     [[ -e "$HOME/.config/opencode/cli.json" ]] || cp "$opencode_dir/cli.json" "$HOME/.config/opencode/cli.json"
 
-    if ! command -v bun >/dev/null 2>&1; then
-        curl -fsSL https://bun.sh/install | bash
+    if [[ ! -d "$mattpocock_skills_dir/.git" ]]; then
+        mkdir -p "$(dirname "$mattpocock_skills_dir")"
+        git clone https://github.com/mattpocock/skills.git "$mattpocock_skills_dir"
     fi
 
-    bun install -g skills@latest
-    ln -sf "$HOME/.local/bin/bun" "$HOME/.local/bin/node"
-
-    skills add mattpocock/skills --skill '*' --global --agent universal --yes
+    mkdir -p "$HOME/.agents/skills"
+    find "$HOME/.agents/skills" -maxdepth 1 -xtype l -delete
+    for skill_file in "$mattpocock_skills_dir"/skills/*/*/SKILL.md; do
+        [[ -f "$skill_file" ]] || continue
+        skill_dir="$(dirname "$skill_file")"
+        ln -sfn "$skill_dir" "$HOME/.agents/skills/$(basename "$skill_dir")"
+    done
 
     mkdir -p "$HOME/.config/topgrade.d"
     cat <<'EOF' >"$HOME/.config/topgrade.d/skills.toml"
 [misc]
 disable = ["github_cli_skills"]
+
+[git]
+repos = ["~/.local/share/mattpocock-skills"]
+
+[post_commands]
+"Sync Matt Pocock skills" = "sh -c 'mkdir -p \"$HOME/.agents/skills\"; find \"$HOME/.agents/skills\" -maxdepth 1 -xtype l -delete; for f in \"$HOME/.local/share/mattpocock-skills\"/skills/*/*/SKILL.md; do [ -f \"$f\" ] || continue; d=\"$(dirname \"$f\")\"; ln -sfn \"$d\" \"$HOME/.agents/skills/$(basename \"$d\")\"; done'"
 EOF
 
     if [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
