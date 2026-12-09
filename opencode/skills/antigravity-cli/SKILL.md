@@ -1,6 +1,6 @@
 ---
 name: antigravity-cli
-description: Antigravity CLI (agy): headless -p and stream-json runs, permissions and settings, MCP and plugins, and saved conversations.
+description: "Antigravity CLI (agy): headless -p and stream-json runs, permissions and settings, MCP and plugins, and saved conversations."
 ---
 
 # Antigravity CLI (`agy`)
