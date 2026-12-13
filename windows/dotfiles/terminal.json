@@ -56,13 +56,14 @@
             "name": "Command Prompt"
         },
         {
+            "commandline": "pwsh.exe -NoLogo -NoProfileLoadTime",
             "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
             "hidden": false,
             "name": "PowerShell",
             "source": "Windows.Terminal.PowershellCore"
         },
         {
-            "commandline": "\"C:\\Users\\gotenks\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe\"",
+            "commandline": "pwsh.exe -NoLogo -NoProfileLoadTime",
             "elevate": true,
             "guid": "{108ff29c-5145-48f5-8c58-d61566138ba7}",
             "hidden": false,

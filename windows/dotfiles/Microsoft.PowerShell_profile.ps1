@@ -36,6 +36,3 @@ function Update-WslKernel {
     & $kernelScript @PSBoundParameters
 }
 Set-Alias -Name update-kernel -Value Update-WslKernel
-
-# Clear terminal once profile is finished loading
-clear
