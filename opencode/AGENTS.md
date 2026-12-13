@@ -17,7 +17,7 @@
 ## Subagents
 
 - Handle small tasks in the parent session unless delegation is requested.
-- Spawn `coder` and `reasoner` from the root session (depth 1) with delegation enabled, and do not repeat `coder`'s `code-reviewer` loop in the parent unless asked or a risk remains.
+- Spawn `coder` and `reasoner` from the root session (depth 1) with delegation and `coder`'s default scoped commits enabled (only pass no-commit if the user asks), and do not repeat `coder`'s `code-reviewer` loop in the parent unless asked or a risk remains.
 - Pass `$OPENCODE_SESSION_ID` to subagents and load `agent-ipc` when coordinating overlapping work; act on inbound `STATUS:` or `DECISION NEEDED:` steers that unblock or change the plan.
 
 ## Tooling & Git
