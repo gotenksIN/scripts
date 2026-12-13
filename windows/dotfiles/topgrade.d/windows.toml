@@ -1,7 +1,11 @@
 [misc]
 disable = ["self_update"]
+first = ["custom_commands"]
 remote_topgrades = ["newserver", "deathbox"]
 
 [windows]
 wsl_update_pre_release = true
 winget_silent_install = false
+
+[commands]
+"WSL2 Kernel" = '& "$env:USERPROFILE\scripts\windows\scripts\Install-WslKernel.ps1"'

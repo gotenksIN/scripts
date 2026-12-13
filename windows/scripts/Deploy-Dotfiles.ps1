@@ -77,8 +77,9 @@ switch ($env:COMPUTERNAME) {
     }
 }
 
-$kernel = "C:\\bzImage-x64v3"
-$kernelModules = "C:\\bzImage-x64v3-addons.vhdx"
+$wslKernelDirectory = Join-Path $env:USERPROFILE ".wsl"
+$kernel = (Join-Path $wslKernelDirectory "bzImage-x64v3") -replace '\\', '\\'
+$kernelModules = (Join-Path $wslKernelDirectory "bzImage-x64v3-addons.vhdx") -replace '\\', '\\'
 
 $wslConfig = @"
 [wsl2]
