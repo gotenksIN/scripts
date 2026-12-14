@@ -5,7 +5,7 @@ description: Commit workflow, commit_context baseline capture, opencode-commit-g
 
 # Git Commit Workflow
 
-- When committing multi-task work, commit each discrete task before starting the next one.
+- Commit each discrete fix or subsystem change separately before starting the next one; keep unrelated changes in different scopes in separate commits.
 - Capture commit context before the first commit in each session and worktree when `commit_context` is available (via Code Mode `search({ namespace: "commit_context" })`, then `tools.commit_context(...)`).
   Follow its returned capture instructions immediately in the indicated workdir and require `"Frozen commit baseline"` before committing.
   Call it with `{ refresh: true }` after a branch switch, a signing-settings change, or a change to commit instructions.
@@ -13,7 +13,7 @@ description: Commit workflow, commit_context baseline capture, opencode-commit-g
   Do not replace these required inspections with abbreviated variants such as `git status --short` or `git diff --stat`.
 - If `commit_context` is unavailable and commit guard is not active, fall back to running the exact full commands `git status`, `git diff`, and `git log -10`, and read the full commit messages including their bodies and trailers.
   If commit guard is active, resolve the capture failure before committing; `git log` cannot provide its required baseline.
-- Stage only files that belong to the current task.
+- Stage only files that belong to the current fix or subsystem scope.
 - Run `git commit` directly in the target worktree.
   Commit guard rejects `git -C`, Git directory or environment overrides, `-F <file>`, `--trailer`, and shell expansion in commit messages.
 - Format commit messages per the repository conventions:
