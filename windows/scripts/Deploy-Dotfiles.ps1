@@ -52,7 +52,8 @@ Copy-Item -LiteralPath (Join-Path $DotfilesRoot "winget-settings.json") -Destina
 $terminalPackagesDirectory = Join-Path $env:LOCALAPPDATA "Packages"
 $terminalPackageNames = @(
     "Microsoft.WindowsTerminal_8wekyb3d8bbwe",
-    "Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe"
+    "Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe",
+    "Microsoft.WindowsTerminalCanary_8wekyb3d8bbwe"
 )
 
 foreach ($packageName in $terminalPackageNames) {
