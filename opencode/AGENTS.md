@@ -25,5 +25,5 @@
 - Use `pwsh.exe` for Windows commands from WSL, `uv` for Python tools and environments, and `7z` for archives unless unavailable or incompatible.
 - Do not run `strings` on a binary before checking `websearch` or `gh` for source code; read the source instead.
 - For Git repos, use `webfetch` or `gh` for single-page lookups; for multi-file exploration, run `git clone --depth 1` into `/tmp/opencode/<repo>`, search locally, and delete the clone when done.
-- In interactive sessions, use `question` for grilling and decision frontiers.
+- In interactive sessions, use `question` for grilling workflows (`grilling`, `grill-me`, `grill-with-docs`) and decision frontiers, overriding the skill's Markdown `❓`/`➡️` round format: put each frontier question in its own `questions[]` entry with structured options, placing the recommended option first with `(Recommended)`.
 - Outside `coder`, commit, amend, push, or rewrite history only when explicitly asked; load the `git-commit` skill before committing.
