@@ -69,7 +69,6 @@ copy_dotfiles() {
 
 setup_opencode() {
     local opencode_dir="$repo_dir/opencode"
-    local mattpocock_skills_dir="$HOME/.local/share/mattpocock-skills"
 
     export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$PATH"
 
@@ -78,40 +77,13 @@ setup_opencode() {
     fi
 
     mkdir -p "$HOME/.config/opencode"
-    mkdir -p "$HOME/.config/opencode/skills"
     ln -sf "$opencode_dir/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
     ln -sf "$opencode_dir/opencode.json" "$HOME/.config/opencode/opencode.json"
-    for skill_dir in "$opencode_dir/skills"/*/; do
-        [[ -d "$skill_dir" ]] || continue
-        skill_dir="${skill_dir%/}"
-        ln -sfn "$skill_dir" "$HOME/.config/opencode/skills/$(basename "$skill_dir")"
-    done
     [[ -e "$HOME/.config/opencode/cli.json" ]] || cp "$opencode_dir/cli.json" "$HOME/.config/opencode/cli.json"
 
-    if [[ ! -d "$mattpocock_skills_dir/.git" ]]; then
-        mkdir -p "$(dirname "$mattpocock_skills_dir")"
-        git clone https://github.com/mattpocock/skills.git "$mattpocock_skills_dir"
+    if command -v gh >/dev/null 2>&1; then
+        gh skill install gotenksIN/skills --all --agent opencode --scope user --force
     fi
-
-    mkdir -p "$HOME/.agents/skills"
-    find "$HOME/.agents/skills" -maxdepth 1 -xtype l -delete
-    for skill_file in "$mattpocock_skills_dir"/skills/*/*/SKILL.md; do
-        [[ -f "$skill_file" ]] || continue
-        skill_dir="$(dirname "$skill_file")"
-        ln -sfn "$skill_dir" "$HOME/.agents/skills/$(basename "$skill_dir")"
-    done
-
-    mkdir -p "$HOME/.config/topgrade.d"
-    cat <<'EOF' >"$HOME/.config/topgrade.d/skills.toml"
-[misc]
-disable = ["github_cli_skills"]
-
-[git]
-repos = ["~/.local/share/mattpocock-skills"]
-
-[post_commands]
-"Sync Matt Pocock skills" = "sh -c 'mkdir -p \"$HOME/.agents/skills\"; find \"$HOME/.agents/skills\" -maxdepth 1 -xtype l -delete; for f in \"$HOME/.local/share/mattpocock-skills\"/skills/*/*/SKILL.md; do [ -f \"$f\" ] || continue; d=\"$(dirname \"$f\")\"; ln -sfn \"$d\" \"$HOME/.agents/skills/$(basename \"$d\")\"; done'"
-EOF
 
     if [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
         opencode service set port 4096
