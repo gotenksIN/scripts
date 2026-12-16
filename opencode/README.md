@@ -10,7 +10,6 @@ Keep your API keys and credentials local; do not commit them to the repository.
 | --- | --- | --- |
 | `AGENTS.md` | Global agent instructions and workflow rules | Symlink at `~/.config/opencode/AGENTS.md` |
 | `opencode.json` | Global configuration: plugins, subagents, and web search | Symlink at `~/.config/opencode/opencode.json` |
-| `skills/` | Global on-demand skills (`agent-ipc`, `antigravity-cli`, `git-commit`) | Symlinks under `~/.config/opencode/skills/` |
 | `opencode.jsonc` | Optional template for custom provider URLs or static API keys | Optional copy at `~/.config/opencode/opencode.jsonc` |
 | `cli.json` | TUI settings: themes, keybindings, and diff displays | Copied to `~/.config/opencode/cli.json` |
 | `README.md` | Setup and maintenance guide | Not installed |
@@ -26,9 +25,10 @@ bash ~/scripts/linux/common/setup.sh
 The setup script handles installation and configuration:
 
 - Installs OpenCode into `~/.opencode/bin/` with `--no-modify-path`.
-- Symlinks `AGENTS.md`, `opencode.json`, and each directory in `skills/` into `~/.config/opencode/`, and copies `cli.json` when absent.
-- Clones `mattpocock/skills` into `~/.local/share/mattpocock-skills` and symlinks its skills into `~/.agents/skills/`.
-- Configures `~/.config/topgrade.d/skills.toml` to pull `~/.local/share/mattpocock-skills`, re-sync symlinks after updates, and disable Topgrade's `github_cli_skills` step.
+- Symlinks `AGENTS.md` and `opencode.json` into `~/.config/opencode/`.
+- Copies `cli.json` into `~/.config/opencode/` when absent.
+- Installs all global skills from `gotenksIN/skills` via `gh skill install gotenksIN/skills --all --agent opencode --scope user --force`.
+  Topgrade updates `gh skill` packages natively via `github_cli_skills`.
 - Sets the service port to `4096` on WSL2, starts the background service, and verifies the installation.
 
 ### Manual steps after setup
@@ -46,19 +46,24 @@ Do not copy `~/.config/opencode/service.json` between machines.
 OpenCode generates `service.json` automatically and stores the local service password inside it.
 
 In the TUI, confirm that the subagents `coder`, `code-reviewer`, `reasoner`, `explore`, and `general` appear.
-Confirm that `setup-matt-pocock-skills` appears in the skills list.
 
 ## Skills
 
-### Matt Pocock's skills
+### `gotenksIN/skills`
 
-Load the `setup-matt-pocock-skills` skill once in each repository:
+Install or reinstall all global skills for OpenCode from `gotenksIN/skills`:
 
-```text
-Ask OpenCode to load the setup-matt-pocock-skills skill
+```sh
+gh skill install gotenksIN/skills --all --agent opencode --scope user --force
 ```
 
-Answer the interactive prompts to configure project-level instructions.
+Update installed skills:
+
+```sh
+gh skill update --all
+```
+
+Topgrade runs `github_cli_skills` automatically to keep `gh skill` packages up to date.
 
 ## Maintenance
 
