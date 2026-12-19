@@ -89,7 +89,6 @@ kernel=$kernel
 kernelModules=$kernelModules
 
 swap=0
-guiApplications=true
 nestedVirtualization=false
 hardwarePerformanceCounters=false
 telemetry=false
