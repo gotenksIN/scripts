@@ -96,7 +96,6 @@ telemetry=false
 virtiofs=true
 
 [experimental]
-sparseVhd=true
 bestEffortDnsParsing=true
 "@
 
