@@ -14,6 +14,15 @@
 - Implement only explicit requirements; avoid speculative abstractions, config, or dependencies.
 - Reuse existing repo utilities, standard library APIs, or declared dependencies before writing helpers, and ask before adding a new dependency.
 
+## Subagent Roles
+
+When a skill references generic agent roles, map them to built-in subagents via `invoke_subagent` with these explicit `Model` values (do not use `flash`):
+
+- Fast read-only discovery: `research` with `Gemini Helium (Medium)` (use `self` when shell, `gh`, or `git log` access is required).
+- Strong reasoning / verification: `research` with `Gemini Carbon (Medium)`.
+- Implementation: `self` with `Gemini Helium (High)`.
+- Independent read-only review: `research` (with diff passed inline) or `self` (read-only instructions) with `Gemini Neon (High)`.
+
 ## Tooling & Git
 
 - Use `pwsh.exe` for Windows commands from WSL, `uv` for Python tools and environments, and `7z` for archives unless unavailable or incompatible.
